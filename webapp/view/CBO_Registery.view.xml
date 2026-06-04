@@ -1,0 +1,125 @@
+<mvc:View controllerName="cbo.cboregistery.controller.CBO_Registery"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:unified="sap.ui.unified"
+    xmlns:core="sap.ui.core"
+    displayBlock="true"
+    >
+
+    <Page id="page" title="{i18n>title}" showHeader="true">
+
+        <content>
+            <VBox id="_IDGenVBox"  class="sapUiMediumMargin" width="auto">
+
+                <!-- ─── SECTION 1: CBO SELECTION ─── -->
+                <Title id="_IDGenTitle" text="Step 1 — Select CBO" level="H4" class="sapUiSmallMarginBottom"/>
+
+                <HBox id="_IDGenHBox1" alignItems="Center" class="sapUiSmallMarginBottom">
+                    <Label id="_IDGenLabel" text="Select CBO :" width="150px" required="true"/>
+                    <Select
+                        id="cboDrpDwn"
+                        width="300px"
+                        forceSelection="false"
+                        change="onCBOChange"
+                        items="{
+                            path: 'registryModel>/results',
+                            templateShareable: false
+                        }">
+                        <core:Item id="_IDGenItem"
+                            key="{registryModel>SAP_UUID}"
+                            text="{registryModel>CBOName}"/>
+                    </Select>
+                </HBox>
+
+                <!-- Selected CBO info strip -->
+                <MessageStrip
+                    id="cboInfoStrip"
+                    text="No CBO selected"
+                    type="Information"
+                    showIcon="true"
+                    visible="true"
+                    class="sapUiSmallMarginBottom"
+                    />
+
+                <core:HTML id="_IDGenHTML" content="&lt;hr style='border:none;border-top:1px solid #e0e0e0;margin:12px 0'/&gt;"/>
+
+                <!-- ─── SECTION 2: DOWNLOAD SCHEMA ─── -->
+                <Title id="_IDGenTitle1" text="Step 2 — Download Schema Template" level="H4" class="sapUiSmallMarginBottom"/>
+
+                <HBox id="_IDGenHBox2" alignItems="Center" class="sapUiSmallMarginBottom">
+                    <Label id="_IDGenLabel1" text="Schema Template :" width="150px"/>
+                    <Button
+                        id="btnDownload"
+                        text="Download Schema"
+                        type="Emphasized"
+                        icon="sap-icon://download"
+                        press="onDownloadSchema"
+                        enabled="false"/>
+                </HBox>
+
+                <MessageStrip id="_IDGenMessageStrip"
+                    text="Download the schema first, fill in your data, then upload the file below."
+                    type="Warning"
+                    showIcon="true"
+                    visible="true"
+                    class="sapUiSmallMarginBottom"
+                    />
+
+                <core:HTML id="_IDGenHTML1" content="&lt;hr style='border:none;border-top:1px solid #e0e0e0;margin:12px 0'/&gt;"/>
+
+                <!-- ─── SECTION 3: FILE UPLOAD ─── -->
+                <Title id="_IDGenTitle2" text="Step 3 — Upload Data File" level="H4" class="sapUiSmallMarginBottom"/>
+
+                <HBox id="_IDGenHBox3" alignItems="Center" class="sapUiSmallMarginBottom">
+                    <Label id="_IDGenLabel2" text="Select File :" width="150px"/>
+                    <unified:FileUploader
+                        id="fileUploader"
+                        name="uploadFile"
+                        width="300px"
+                        placeholder="Choose .xlsx or .csv file"
+                        fileType="xlsx,csv"
+                        change="onFileChange"
+                        enabled="false"
+                        style="Default"
+                        buttonOnly="false"
+                        multiple="false"/>
+                </HBox>
+
+                <HBox id="_IDGenHBox4" alignItems="Center" class="sapUiSmallMarginBottom">
+                    <Label id="_IDGenLabel3" text="" width="150px"/>
+                    <Button
+                        id="btnUpload"
+                        text="Upload Data"
+                        type="Accept"
+                        icon="sap-icon://upload"
+                        press="onUploadData"
+                        enabled="false"/>
+                </HBox>
+
+                <!-- Upload result strip (hidden until upload done) -->
+                <MessageStrip
+                    id="uploadResultStrip"
+                    text=""
+                    type="Success"
+                    showIcon="true"
+                    visible="false"
+                    class="sapUiSmallMarginBottom"
+                    />
+
+            </VBox>
+        </content>
+
+        <!-- ─── BUSY INDICATOR (shows during API calls) ─── -->
+        <customHeader>
+            <Bar id="_IDGenBar">
+                <contentLeft>
+                    <Title id="_IDGenTitle3" text="{i18n>title}"/>
+                </contentLeft>
+                <contentRight>
+                    <BusyIndicator id="busyIndicator" size="1rem" visible="false"/>
+                </contentRight>
+            </Bar>
+        </customHeader>
+
+    </Page>
+</mvc:View>
