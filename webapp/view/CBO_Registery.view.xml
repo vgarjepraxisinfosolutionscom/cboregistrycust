@@ -6,7 +6,7 @@
     displayBlock="true"
     >
 
-    <Page id="page" title="{i18n>title}" showHeader="true">
+    <Page id="page" title="CBO Registery- Production" showHeader="true">
 
         <content>
             <VBox id="_IDGenVBox"  class="sapUiMediumMargin" width="auto">

@@ -39,8 +39,8 @@ server:
         ignoreCertErrors: false
         backend:
           - path: /sap
-            url: https://my430904-api.s4hana.cloud.sap
-            destination: ZBAJAJ_EDI_DEST
+            url: https://my433088-api.s4hana.cloud.sap
+            destination: STD_DEST_PROD_APP
     - name: sap-fe-mockserver
       beforeMiddleware: csp
       configuration:

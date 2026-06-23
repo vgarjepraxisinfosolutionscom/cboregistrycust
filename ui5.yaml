@@ -17,8 +17,8 @@ server:
           url: https://ui5.sap.com
         backend:
           - path: /sap
-            url: https://my430904-api.s4hana.cloud.sap
-            destination: ZBAJAJ_EDI_DEST
+            url: https://my433088-api.s4hana.cloud.sap
+            destination: STD_DEST_PROD_APP
     - name: fiori-tools-appreload
       afterMiddleware: compression
       configuration:

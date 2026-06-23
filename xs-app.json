@@ -5,7 +5,7 @@
     {
       "source": "^/sap/opu/odata/(.*)$",
       "target": "/sap/opu/odata/$1",
-      "destination": "ZBAJAJ_EDI_DEST",
+      "destination": "STD_DEST_PROD_APP",
       "authenticationType": "xsuaa",
       "csrfProtection": false
     },
